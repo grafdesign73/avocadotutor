@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avocado Tutor — регистрация</title>
+    <style>
+        /* ========== БАЗОВЫЕ СБРОСЫ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #3DDB3D;
+            min-height: 100vh;
+            color: #238C2A;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ========== ШАПКА ========== */
+        .header {
+            background-color: #FFDD81;
+            padding: 14px 16px;
+            border-bottom: 2px solid rgba(35, 140, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            user-select: none;
+            transition: transform 0.25s ease;
+        }
+
+        .logo:active { transform: scale(0.98); }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: #4DE657;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(77, 230, 87, 0.35);
+            transform: rotate(-5deg);
+        }
+
+        .logo-icon::after {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background: #238C2A;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 9px;
+            left: 13px;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #238C2A;
+            line-height: 1.2;
+        }
+
+        .logo-text span { font-weight: 500; opacity: 0.9; }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .btn {
+            background-color: #4DE657;
+            color: #238C2A;
+            border: 1.5px solid rgba(35, 140, 42, 0.15);
+            border-radius: 40px;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease,
+                        transform 0.2s ease, box-shadow 0.25s ease;
+            box-shadow: 0 2px 6px rgba(35, 140, 42, 0.12);
+            white-space: nowrap;
+            flex: 1 1 auto;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #5CEB66;
+            color: #1A6E1F;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(35, 140, 42, 0.22);
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        @media (hover: none) {
+            .btn:hover {
+                background-color: #4DE657;
+                color: #238C2A;
+                transform: none;
+                box-shadow: 0 2px 6px rgba(35, 140, 42, 0.12);
+            }
+        }
+
+        /* ========== ОБЩИЙ КОНТЕЙНЕР ========== */
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 16px 0;
+        }
+
+        /* ========== ЗАГОЛОВОК ========== */
+        .intro-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1F6E24;
+            margin-top: 18px;
+            letter-spacing: -0.01em;
+        }
+
+        .intro-subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #238C2A;
+            opacity: 0.9;
+            margin-top: 8px;
+            margin-bottom: 26px;
+        }
+
+        /* ========== ПРЕИМУЩЕСТВА ========== */
+        .advantages {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .advantage {
+            border-radius: 16px;
+            padding: 6px 4px;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .advantage:hover {
+            transform: translateY(-4px);
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .advantage-icon {
+            font-size: 1.1rem;
+            margin-right: 4px;
+        }
+
+        .advantage-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1F6E24;
+            margin-bottom: 6px;
+        }
+
+        .advantage-text {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #238C2A;
+            opacity: 0.95;
+        }
+
+        /* ========== КАРТОЧКА РЕГИСТРАЦИИ ========== */
+        .register-card {
+            max-width: 430px;
+            margin: 0 auto 40px;
+            background-color: #F2C6C6;
+            border-radius: 18px;
+            padding: 22px 20px 24px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .register-card h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #238C2A;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .register-card h2 .avocado-small {
+            font-size: 1.3rem;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            background-color: #D9D9D9;
+            padding: 12px 14px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: #2C2C2C;
+            outline: none;
+            transition: box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .field input::placeholder {
+            color: #6B6B6B;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            background-color: #EDEDED;
+            box-shadow: 0 0 0 2px rgba(77, 230, 87, 0.7);
+        }
+
+        .field select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='%23333'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            cursor: pointer;
+        }
+
+        .register-submit {
+            display: block;
+            margin: 16px auto 0;
+            background-color: #4DE657;
+            color: #238C2A;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(35, 140, 42, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .register-submit:hover {
+            background-color: #5CEB66;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(35, 140, 42, 0.3);
+        }
+
+        .register-submit:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* ========== БЛОК ОТЗЫВОВ ========== */
+        .reviews-section {
+            position: relative;
+            max-width: 430px;
+            margin: 0 auto 40px;
+            padding: 0;
+        }
+
+        .reviews-decor {
+            position: absolute;
+            inset: -30px -20px -30px -20px;
+            background-color: #FFDD81;
+            border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+            transform: rotate(-12deg);
+            z-index: 0;
+            opacity: 0.95;
+        }
+
+        .reviews-card {
+            position: relative;
+            z-index: 1;
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reviews-header {
+            background-color: #FFFFFF;
+            padding: 14px 16px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1F1F1F;
+        }
+
+        .reviews-body {
+            background-color: #D9D9D9;
+            min-height: 160px;
+            padding: 12px 14px;
+            font-size: 0.85rem;
+            color: #333;
+            overflow-y: auto;
+        }
+
+        .reviews-footer {
+            background-color: #FFFFFF;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reviews-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #7A7A7A;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .reviews-input {
+            flex: 1;
+            border: none;
+            border-radius: 10px;
+            background-color: #D9D9D9;
+            padding: 9px 12px;
+            font-size: 0.8rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .reviews-input::placeholder {
+            color: #7A7A7A;
+        }
+
+        .reviews-send {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform 0.2s ease;
+        }
+
+        .reviews-send:hover { transform: scale(1.1); }
+
+        .reviews-send svg {
+            width: 22px;
+            height: 22px;
+            fill: #1F1F1F;
+        }
+
+        /* ========== ФУТЕР ========== */
+        .footer {
+            background-color: #FFDD81;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-top: 2px solid rgba(35, 140, 42, 0.1);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 160px;
+        }
+
+        .footer-logo-icon {
+            width: 34px;
+            height: 34px;
+            background: #4DE657;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            flex-shrink: 0;
+            transform: rotate(-5deg);
+        }
+
+        .footer-logo-icon::after {
+            content: "";
+            width: 12px;
+            height: 12px;
+            background: #238C2A;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 7px;
+            left: 11px;
+        }
+
+        .footer-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #238C2A;
+            line-height: 1.25;
+        }
+
+        .footer-text small {
+            display: block;
+            font-weight: 500;
+            font-size: 0.68rem;
+            opacity: 0.85;
+        }
+
+        .footer-middle {
+            flex: 2 1 200px;
+            font-size: 0.72rem;
+            color: #238C2A;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .footer-up {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #4DE657;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(35, 140, 42, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .footer-up:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(35, 140, 42, 0.35);
+        }
+
+        .footer-up:active { transform: translateY(0) scale(0.95); }
+
+        .footer-up svg {
+            width: 18px;
+            height: 18px;
+            fill: #238C2A;
+        }
+
+        /* ========== АНИМАЦИИ ========== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== АДАПТИВ ========== */
+        @media (min-width: 700px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 18px 32px;
+            }
+
+            .nav {
+                width: auto;
+                max-width: none;
+                gap: 12px;
+            }
+
+            .btn {
+                flex: 0 1 auto;
+                padding: 10px 22px;
+                font-size: 0.95rem;
+            }
+
+            .logo-text { font-size: 1.5rem; }
+
+            .advantages {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+
+            .register-card {
+                max-width: 460px;
+                padding: 28px 28px 30px;
+            }
+
+            .reviews-section {
+                max-width: 520px;
+            }
+
+            .reviews-body {
+                min-height: 200px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .btn {
+                font-size: 0.75rem;
+                padding: 9px 10px;
+            }
+
+            .logo-text { font-size: 1.15rem; }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .logo-icon::after {
+                width: 12px;
+                height: 12px;
+                bottom: 8px;
+                left: 11px;
+            }
+
+            .intro-title { font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== ШАПКА ========== -->
+    <header class="header" id="header">
+        <a href="#" class="logo" aria-label="Avocado Tutor — на главную">
+            <div class="logo-icon" aria-hidden="true"></div>
+            <div class="logo-text">avocado <span>tutor</span></div>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+            <button class="btn" type="button" id="btnReview">оставить отзыв</button>
+            <button class="btn" type="button" id="btnCourses">о чем наши курсы</button>
+            <button class="btn" type="button" id="btnLogin">войти</button>
+        </nav>
+    </header>
+
+    <!-- ========== ВНУТРЕННЯЯ ЧАСТЬ САЙТА ========== -->
+    <main class="page">
+
+        <!-- Заголовок -->
+        <h1 class="intro-title">avocado tutor 🥑</h1>
+        <p class="intro-subtitle">— мы репетитор улучшит вашу успеваемость!</p>
+
+        <!-- Преимущества -->
+        <section class="advantages" aria-label="Наши преимущества">
+            <div class="advantage">
+                <div class="advantage-title">
+                    <span class="advantage-icon">🥑</span> на этом сайте можно повысить свою успеваемость
+                </div>
+                <div class="advantage-text">изучите или узнаете что-то новое</div>
+            </div>
+
+            <div class="advantage">
+                <div class="advantage-title">
+                    <span class="advantage-icon">📚</span> данные сайт: программа, описания, задания будут подобраны по вашему возрасту
+                </div>
+                <div class="advantage-text">всё индивидуально под вас</div>
+            </div>
+
+            <div class="advantage">
+                <div class="advantage-title">
+                    <span class="advantage-icon">💡</span> на данный момент есть около 30 курсов и каждый сбалансированный под возраст пользователя
+                </div>
+                <div class="advantage-text">мы постоянно развиваемся</div>
+            </div>
+        </section>
+
+        <!-- Карточка регистрации -->
+        <section class="register-card" aria-label="Регистрация">
+            <h2>регистрация <span class="avocado-small">🥑</span></h2>
+
+            <form id="registerForm" novalidate>
+                <div class="field">
+                    <input type="text" name="name" placeholder="Имя:" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                    <input type="number" name="age" placeholder="Возраст:" min="5" max="99" autocomplete="off" required>
+                </div>
+                <div class="field">
+                    <!-- Выпадающий список предметов -->
+                    <select name="subject" required>
+                        <option value="" disabled selected>что бы вы хотели подучить?</option>
+                        <option value="english">английский</option>
+                        <option value="russian">русский</option>
+                        <option value="math">математика</option>
+                        <option value="literature">литература</option>
+                        <option value="physics">физика</option>
+                        <option value="chemistry">химия</option>
+                        <option value="biology">биология</option>
+                        <option value="history">история</option>
+                        <option value="informatics">информатика</option>
+                        <option value="social">обществознание</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="register-submit">зарегистрироваться</button>
+            </form>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="reviews-section" aria-label="Отзывы">
+            <div class="reviews-decor" aria-hidden="true"></div>
+
+            <div class="reviews-card">
+                <div class="reviews-header">отзывы о нашем сайте</div>
+
+                <div class="reviews-body" id="reviewsBody">
+                    <p>— Отличный сайт! Ребёнок стал лучше понимать математику.</p>
+                    <p style="margin-top:10px;">— Удобная регистрация и понятные задания. Спасибо!</p>
+                    <p style="margin-top:10px;">— Нравится, что всё подбирается по возрасту.</p>
+                </div>
+
+                <div class="reviews-footer">
+                    <div class="reviews-avatar" aria-hidden="true">👤</div>
+                    <input type="text" class="reviews-input" id="reviewInput" placeholder="написать отзыв...">
+                    <button class="reviews-send" id="reviewSend" aria-label="Отправить отзыв">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== ФУТЕР ========== -->
+    <footer class="footer">
+        <div class="footer-left">
+            <div class="footer-logo-icon" aria-hidden="true"></div>
+            <div class="footer-text">
+                avocado tutor
+                <small>— программа сайта</small>
+            </div>
+        </div>
+
+        <div class="footer-middle">
+            мы поддерживаем вас и вашу успеваемость, спасибо что выбрали наш сайт!
+        </div>
+
+        <button class="footer-up" id="scrollTop" aria-label="Наверх">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+            </svg>
+        </button>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ========== 1. ТЕНЬ ШАПКИ ПРИ СКРОЛЛЕ ==========
+            const header = document.getElementById('header');
+
+            function updateHeaderShadow() {
+                if (window.scrollY > 10) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+
+            window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+            updateHeaderShadow();
+
+            // ========== 2. КНОПКИ ШАПКИ ==========
+            const btnReview = document.getElementById('btnReview');
+            const btnCourses = document.getElementById('btnCourses');
+            const btnLogin = document.getElementById('btnLogin');
+
+            function pulse(button) {
+                button.style.transition = 'transform 0.1s ease';
+                button.style.transform = 'scale(0.94)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                    button.style.transition = '';
+                }, 130);
+            }
+
+            btnReview.addEventListener('click', function(e) {
+                e.preventDefault();
+                pulse(this);
+                document.querySelector('.reviews-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            btnCourses.addEventListener('click', function(e) {
+                e.preventDefault();
+                pulse(this);
+                document.querySelector('.advantages').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            btnLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                pulse(this);
+                document.querySelector('.register-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // ========== 3. ФОРМА РЕГИСТРАЦИИ ==========
+            const registerForm = document.getElementById('registerForm');
+
+            // Человекочитаемые названия предметов для сообщения
+            const subjectNames = {
+                english: 'английский',
+                russian: 'русский',
+                math: 'математика',
+                literature: 'литература',
+                physics: 'физика',
+                chemistry: 'химия',
+                biology: 'биология',
+                history: 'история',
+                informatics: 'информатика',
+                social: 'обществознание'
+            };
+
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const name = this.name.value.trim();
+                const age = this.age.value.trim();
+                const subject = this.subject.value;
+
+                if (!name) {
+                    alert('Пожалуйста, введите имя.');
+                    this.name.focus();
+                    return;
+                }
+                if (!age || age < 5 || age > 99) {
+                    alert('Пожалуйста, укажите корректный возраст (5–99).');
+                    this.age.focus();
+                    return;
+                }
+                if (!subject) {
+                    alert('Пожалуйста, выберите предмет.');
+                    this.subject.focus();
+                    return;
+                }
+
+                alert(`Спасибо, ${name}! Регистрация прошла успешно.\nВозраст: ${age}\nПредмет: ${subjectNames[subject] || subject}`);
+                this.reset();
+            });
+
+            // ========== 4. ДОБАВЛЕНИЕ ОТЗЫВОВ ==========
+            const reviewInput = document.getElementById('reviewInput');
+            const reviewSend = document.getElementById('reviewSend');
+            const reviewsBody = document.getElementById('reviewsBody');
+
+            function addReview() {
+                const text = reviewInput.value.trim();
+                if (!text) return;
+
+                const p = document.createElement('p');
+                p.style.marginTop = '10px';
+                p.textContent = '— ' + text;
+                reviewsBody.appendChild(p);
+
+                reviewsBody.scrollTop = reviewsBody.scrollHeight;
+
+                reviewInput.value = '';
+                reviewInput.focus();
+            }
+
+            reviewSend.addEventListener('click', addReview);
+
+            reviewInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addReview();
+                }
+            });
+
+            // ========== 5. КНОПКА "НАВЕРХ" ==========
+            const scrollTopBtn = document.getElementById('scrollTop');
+
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ========== 6. ПРИВЕТСТВИЕ В КОНСОЛИ ==========
+            console.log('%c🥑 Avocado Tutor — обновлено!', 'color: #238C2A; font-weight: bold; font-size: 14px;');
+        })();
+    </script>
+</body>
+</html>
